@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patient Information - Dr. Khalid</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <div class="patients-page">
+      <!-- ============================================
+           SIDEBAR
+      ============================================= -->
+      <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+        <div class="sidebar-profile">
+          <img src="img/Doctor.svg" alt="Dr. Khalid profile picture" />
+          <span class="doctor-name">Dr. Khalid</span>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="index.html" class="menu-item active">
+            <img src="img/patients icon.svg"/>
+            <span>Patients</span>
+          </a>
+          <a href="#profile" class="menu-item">
+            <img src="img/stethoscope.svg"/>
+            <span>Profile</span>
+          </a>
+          <a href="#logout" class="menu-item logout">
+            <img src="img/logout.svg"/>
+            <span>Logout</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- ============================================
+           MAIN CONTENT
+      ============================================= -->
+      <main class="patients-content">
+        <header class="patients-header">
+          <h1>Patient Information</h1>
+        </header>
+
+        <section class="patient-info-section">
+          <div class="patient-info-header-bar">
+            <h2>Personal Information</h2>
+            <div class="patient-info-actions">
+              <button class="btn btn-remove" id="removeBtn">
+                <img src="img/remove.svg" alt="Remove" />
+                Remove
+              </button>
+              <button class="btn btn-edit" id="editBtn">
+                <img src="img/edit.svg" alt="Edit" />
+                Edit
+              </button>
+            </div>
+          </div>
+
+          <div class="patient-info-card-main">
+            <img src="img/male pic.svg" alt="Patient" id="patientAvatar" class="patient-info-avatar" />
+            
+            <div class="patient-info-details">
+              <div class="patient-info-name-id">
+                <h3 id="patientName">Khalid Al-Shammari</h3>
+                <span id="patientId">P-1079</span>
+              </div>
+
+              <div class="patient-info-grid">
+                <div class="info-item">
+                  <span class="info-label">Full Name</span>
+                  <span class="info-value" id="patientFullName">Khalid Al-Shammari</span>
+                </div>
+                
+                <div class="info-item">
+                  <span class="info-label">Age</span>
+                  <span class="info-value" id="patientAge">42 yrs</span>
+                </div>
+                
+                <div class="info-item">
+                  <span class="info-label">Room No</span>
+                  <span class="info-value" id="patientRoom">R-206</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- ============================================
+         EDIT PATIENT MODAL
+    ============================================= -->
+    <div class="modal-overlay" id="editPatientModal">
+      <div class="modal edit-patient-modal">
+        <h2>Personal Information</h2>
+
+        <form class="edit-patient-form" id="editPatientForm">
+          <div class="edit-form-center">
+            <img src="img/male pic.svg" alt="Patient" id="editPatientAvatar" class="edit-patient-avatar" />
+            
+            <div class="edit-form-group">
+              <label>Full Name</label>
+              <input type="text" id="editFullName" placeholder="Enter full name" />
+              <span class="error-message" id="editNameError"></span>
+            </div>
+
+            <div class="edit-form-group">
+              <label>Age</label>
+              <input type="text" id="editAge" inputmode="numeric" pattern="[0-9]*" placeholder="Enter age" />
+              <span class="error-message" id="editAgeError"></span>
+            </div>
+
+            <div class="edit-form-group">
+              <label>Room no</label>
+              <input type="text" id="editRoom" placeholder="Enter room number" />
+              <span class="error-message" id="editRoomError"></span>
+            </div>
+          </div>
+
+          <div class="edit-modal-actions">
+            <button type="submit" class="btn btn-save">Save</button>
+            <button type="button" class="btn btn-cancel" id="cancelEditBtn">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================= -->
+    
+       <script src="patient-info.js"></script>
+  </body>
+</html>

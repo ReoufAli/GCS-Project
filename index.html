@@ -1,0 +1,227 @@
+ <!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Patients Overview - Dr. Khalid</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  
+  <body>
+    <div class="patients-page">
+      <!-- ============================================
+           SIDEBAR - القائمة الجانبية
+      ============================================= -->
+      <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+        <div class="sidebar-profile">
+          <img src="img/Doctor.svg" alt="Dr. Khalid profile picture" />
+          <span class="doctor-name">Dr. Khalid</span>
+        </div>
+
+        <nav class="sidebar-menu">
+          <a href="#patients" class="menu-item active">
+            <img src="img/patients icon.svg"/>
+            <span>Patients</span>
+          </a>
+          <a href="#profile" class="menu-item">
+            <img src="img/stethoscope.svg"/>
+            <span>Profile</span>
+          </a>
+          <a href="#logout" class="menu-item logout">
+            <img src="img/logout.svg"/>
+            <span>Logout</span>
+          </a>
+        </nav>
+      </aside>
+
+      <!-- ============================================
+           MAIN CONTENT - المحتوى الرئيسي
+      ============================================= -->
+      <main class="patients-content">
+        <header class="patients-header">
+          <h1>Patients Overview</h1>
+          <p>Select a patient to manage assessments or view monitoring data</p>
+
+          <div class="patients-actions">
+            <input
+              type="search"
+              class="search-input"
+              placeholder="Search patient by ID"
+              aria-label="Search patient by ID"
+            />
+            <button class="btn btn-primary" id="addPatientBtn">
+              <img src="img/addPatient.svg"/>
+              <span>Add Patient</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- ============================================
+             PATIENTS GRID - شبكة بطاقات المرضى
+        ============================================= -->
+        <section class="patients-grid">
+          <!-- Patient Cards -->
+          <article class="patient-card" data-age="35" data-room="R-101">
+            <div class="patient-card-header">
+              <div class="patient-info">
+                <img src="img/male pic.svg" alt="Saleh Al-Otaibi" />
+                <div>
+                  <h2 class="patient-name">Saleh Al-Otaibi</h2>
+                  <span class="patient-id">P-1033</span>
+                </div>
+              </div>
+              <span class="patient-status severe">Severe</span>
+            </div>
+            <button class="btn btn-secondary view-patient-btn">View Patient</button>
+          </article>
+
+          <article class="patient-card" data-age="28" data-room="R-205">
+            <div class="patient-card-header">
+              <div class="patient-info">
+                <img src="img/female.svg" alt="Sara Al-Mutiri" />
+                <div>
+                  <h2 class="patient-name">Sara Al-Mutiri</h2>
+                  <span class="patient-id">P-1043</span>
+                </div>
+              </div>
+              <span class="patient-status mild">Mild</span>
+            </div>
+            <button class="btn btn-secondary view-patient-btn">View Patient</button>
+          </article>
+
+          <article class="patient-card" data-age="42" data-room="R-206">
+            <div class="patient-card-header">
+              <div class="patient-info">
+                <img src="img/male pic.svg" alt="Khalid Al-Shammari" />
+                <div>
+                  <h2 class="patient-name">Khalid Al-Shammari</h2>
+                  <span class="patient-id">P-1079</span>
+                </div>
+              </div>
+              <span class="patient-status moderate">Moderate</span>
+            </div>
+            <button class="btn btn-secondary view-patient-btn">View Patient</button>
+          </article>
+
+          <article class="patient-card" data-age="55" data-room="R-103">
+            <div class="patient-card-header">
+              <div class="patient-info">
+                <img src="img/male pic.svg" alt="Ahmed Al-Qahtani" />
+                <div>
+                  <h2 class="patient-name">Ahmed Al-Qahtani</h2>
+                  <span class="patient-id">P-1023</span>
+                </div>
+              </div>
+              <span class="patient-status moderate">Moderate</span>
+            </div>
+            <button class="btn btn-secondary view-patient-btn">View Patient</button>
+          </article>
+
+          <article class="patient-card" data-age="48" data-room="R-304">
+            <div class="patient-card-header">
+              <div class="patient-info">
+                <img src="img/male pic.svg" alt="Fahad Al-Saadi" />
+                <div>
+                  <h2 class="patient-name">Fahad Al-Saadi</h2>
+                  <span class="patient-id">P-1082</span>
+                </div>
+              </div>
+              <span class="patient-status moderate">Moderate</span>
+            </div>
+            <button class="btn btn-secondary view-patient-btn">View Patient</button>
+          </article>
+
+          <article class="patient-card" data-age="32" data-room="R-208">
+            <div class="patient-card-header">
+              <div class="patient-info">
+                <img src="img/female.svg" alt="Nourah Al-Saleh" />
+                <div>
+                  <h2 class="patient-name">Nourah Al-Saleh</h2>
+                  <span class="patient-id">P-1041</span>
+                </div>
+              </div>
+              <span class="patient-status mild">Mild</span>
+            </div>
+            <button class="btn btn-secondary view-patient-btn">View Patient</button>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <!-- ============================================
+         ADD PATIENT MODAL - نافذة إضافة مريض
+    ============================================= -->
+    <div class="modal-overlay" id="addPatientModal">
+      <div class="modal">
+        <h2>Add New Patient</h2>
+        
+        <form class="add-patient-form" id="addPatientForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="fullName" placeholder="Enter patient full name" />
+              <span class="error-message" id="nameError"></span>
+            </div>
+
+            <div class="form-group">
+              <label>Gender</label>
+              <div class="gender-options">
+                <label><input type="radio" name="gender" value="male"/> Male</label>
+                <label><input type="radio" name="gender" value="female" /> Female</label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label>Patient ID</label>
+              <input type="text" id="patientId" placeholder="e.g., P-1097" />
+              <span class="error-message" id="patientIdError"></span>
+            </div>
+
+            <div class="form-group">
+              <label>Room Number</label>
+              <input type="text" id="roomNumber" placeholder="e.g., R-206" />
+              <span class="error-message" id="roomError"></span>
+            </div>
+
+            <div class="form-group">
+              <label>Age</label>
+              <input type="text" id="age" inputmode="numeric" pattern="[0-9]*" placeholder="Enter patient Age" />
+              <span class="error-message" id="ageError"></span>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary">+ Add</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ============================================
+         PATIENT DETAILS MODAL - نافذة تفاصيل المريض
+    ============================================= -->
+    <div class="modal-overlay" id="patientDetailsModal">
+      <div class="modal patient-details-modal">
+        <button class="patient-info-btn-top" id="patientInfoBtn">
+          <img src="img/patient-info.svg" alt="Info" />
+          Patient Info
+        </button>
+
+        <div class="modal-patient-center">
+          <img src="img/male pic.svg" alt="Patient" id="modalPatientAvatar" class="modal-patient-avatar" />
+          <h2 id="modalPatientName">Khalid Al-Shammari</h2>
+          <p id="modalPatientDetails">P-1079 | Age: 42 | R-206</p>
+          <span class="patient-status moderate" id="modalPatientStatus">Moderate</span>
+        </div>
+
+        <div class="modal-actions">
+          <button class="btn btn-action" id="viewGcsBtn">View GCS Assessments</button>
+          <button class="btn btn-action" id="viewMonitoringBtn">View Monitoring</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============================================
+         JAVASCRIPT
+    ============================================= -->
+    <script src="patients.js"></script>
+  </body>
+</html>
